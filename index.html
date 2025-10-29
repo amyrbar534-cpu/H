@@ -1,0 +1,240 @@
+.<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⭐️ امتیازدهی آزمایشگاه علوم ⭐️</title>
+    
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            direction: rtl; /* برای فارسی */
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            color: #28a745;
+            margin-top: 25px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .indicator {
+            display: flex;
+            flex-wrap: wrap; 
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+            flex-basis: 100%; /* لیبل تمام عرض را بگیرد */
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        input[type="range"] {
+            flex-grow: 1; /* نوار لغزنده بیشترین فضای ممکن را بگیرد */
+            height: 30px;
+            margin: 0 15px 0 0; 
+        }
+
+        .slider-value {
+            font-weight: bold;
+            color: #dc3545;
+            font-size: 1.2em;
+            min-width: 35px; /* فضای ثابت برای نمایش نمره */
+            text-align: center;
+        }
+
+        #totalScore {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            color: #007bff;
+            margin-top: 30px;
+            padding: 15px;
+            border: 2px solid #b8daff;
+            background-color: #e9f5ff;
+            border-radius: 8px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 20px;
+            margin-top: 25px;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #218838;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>⭐️ ارزیابی گروه آزمایشگاهی ⭐️</h1>
+        <p>لطفاً بر اساس عملکرد گروه در آزمایش امروز، از ۰ تا ۱ نمره دهید. (مجموع کل: ۵ نمره)</p>
+
+        <form id="ratingForm" action="https://formsubmit.co/amyrbar534@gmail.com" method="POST">
+            
+            <input type="hidden" name="_next" value="[لینک صفحه تشکر شما یا آدرس همین صفحه]">
+            <input type="hidden" name="_subject" value="نتایج امتیازدهی آزمایشگاه علوم">
+            
+            <div class="form-group">
+                <label for="groupSelect">انتخاب گروه مورد ارزیابی:</label>
+                <select id="groupSelect" name="group_name" required>
+                    <option value="">یکی از گروه‌ها را انتخاب کنید</option>
+                    <option value="گروه-الف">گروه الف</option>
+                    <option value="گروه-ب">گروه ب</option>
+                    <option value="گروه-ج">گروه ج</option>
+                    </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="raterName">نام و نام خانوادگی ارزیابی کننده (اختیاری):</label>
+                <input type="text" id="raterName" name="rater_name">
+            </div>
+
+            <div class="rating-section">
+                
+                <h3>شاخص‌های ارزیابی (۰ تا ۱ نمره)</h3>
+                
+                <div class="indicator">
+                    <label for="indicator1">۱. **تسلط** بر موضوع و مراحل آزمایش</label>
+                    <input type="range" id="indicator1" name="تسلط" min="0" max="1" step="0.1" value="0.5">
+                    <span id="indicator1-value" class="slider-value">0.5</span>
+                </div>
+
+                <div class="indicator">
+                    <label for="indicator2">۲. **کیفیت انجام** آزمایش (دقت و صحت)</label>
+                    <input type="range" id="indicator2" name="کیفیت_انجام" min="0" max="1" step="0.1" value="0.5">
+                    <span id="indicator2-value" class="slider-value">0.5</span>
+                </div>
+                
+                <div class="indicator">
+                    <label for="indicator3">۳. **نظم و همکاری** اعضای گروه</label>
+                    <input type="range" id="indicator3" name="نظم_همکاری" min="0" max="1" step="0.1" value="0.5">
+                    <span id="indicator3-value" class="slider-value">0.5</span>
+                </div>
+
+                <div class="indicator">
+                    <label for="indicator4">۴. **کیفیت توضیحات** و ارائه گروه</label>
+                    <input type="range" id="indicator4" name="کیفیت_ارائه" min="0" max="1" step="0.1" value="0.5">
+                    <span id="indicator4-value" class="slider-value">0.5</span>
+                </div>
+                
+                <div class="indicator">
+                    <label for="indicator5">۵. **خلاقیت و نوآوری** در ارائه</label>
+                    <input type="range" id="indicator5" name="خلاقیت" min="0" max="1" step="0.1" value="0.5">
+                    <span id="indicator5-value" class="slider-value">0.5</span>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">ثبت امتیاز</button>
+            <p id="totalScore">مجموع امتیازات شما: 2.5 از 5</p>
+
+        </form>
+    </div>
+
+    <script>
+        /**
+         * وظیفه: نمایش نمره فعلی نوار لغزنده و محاسبه مجموع نمرات
+         */
+        function updateValue(id, value) {
+            document.getElementById(id + '-value').textContent = value;
+            calculateTotal();
+        }
+
+        /**
+         * وظیفه: محاسبه مجموع ۵ شاخص و به‌روزرسانی متن مجموع نمره
+         */
+        function calculateTotal() {
+            let total = 0;
+            
+            for (let i = 1; i <= 5; i++) {
+                const slider = document.getElementById('indicator' + i);
+                if (slider) {
+                    total += parseFloat(slider.value);
+                }
+            }
+            
+            const totalScoreElement = document.getElementById('totalScore');
+            if (totalScoreElement) {
+                totalScoreElement.textContent = 'مجموع امتیازات شما: ' + total.toFixed(1) + ' از 5';
+            }
+        }
+
+        // هنگام بارگذاری کامل صفحه، شنونده‌های رویداد را اضافه و مجموع را محاسبه می‌کند
+        document.addEventListener('DOMContentLoaded', () => {
+            calculateTotal();
+            
+            for (let i = 1; i <= 5; i++) {
+                const slider = document.getElementById('indicator' + i);
+                if (slider) {
+                    // اتصال تابع updateValue به رویداد 'input'
+                    slider.addEventListener('input', () => {
+                        updateValue(slider.id, slider.value);
+                    });
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
+      });
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
